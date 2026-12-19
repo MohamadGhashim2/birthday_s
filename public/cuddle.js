@@ -13,7 +13,7 @@
     for(let i=0;i<13;i++){
       const d=document.createElementNS('http://www.w3.org/2000/svg','svg');
       d.classList.add('kiss');
-      d.style.color=['#ff7895','#ffd34f','#ffafbd'][i%3];
+      d.style.color=['#9c5636','#ffc763','#f89a86'][i%3];
       d.innerHTML=i%3===1?'<use href="#spark"/>':'<use href="#heart"/>';
       button.append(d);
       const angle=i*2.4, r=button.clientWidth*(.5+Math.random()*.27);

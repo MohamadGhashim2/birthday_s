@@ -31,7 +31,7 @@ function shimmer(x,y,n=9,hearts=false){
   d.setAttribute('class','fly');
   const heart=hearts&&i%2===0, size=6+Math.random()*(n>15?20:11);
   d.innerHTML='<use href="#'+(heart?'heart':'spark')+'"/>';
-  d.style.cssText='left:'+(x-size/2)+'px;top:'+(y-size/2)+'px;width:'+size+'px;height:'+size+'px;color:'+(heart?'#ff8aa4':'#ffc942');
+  d.style.cssText='left:'+(x-size/2)+'px;top:'+(y-size/2)+'px;width:'+size+'px;height:'+size+'px;color:'+(heart?'#a45c3a':'#ffbe5c');
   $('#effects').append(d);
   d.animate([{opacity:0,transform:'scale(.2)'},{opacity:1,offset:.14},{transform:'translate('+dx+'px,'+dy+'px) rotate('+dx+'deg) scale(.5)',opacity:0}], {duration:(n>15?1300:670)+Math.random()*460,easing:'cubic-bezier(.12,.52,.34,.97)'}).onfinish=()=>d.remove();
  }
@@ -97,7 +97,7 @@ function satin(c){
  c.save();c.translate(170,208);
  c.shadowOffsetY=2;
  function silk(path,x,y,color){
-  const g="#ff789a";
+  const g="#b8693f";
   
   c.fillStyle=g;c.strokeStyle='#5e2e23';c.lineWidth=3.5;c.fill(new Path2D(path));c.stroke(new Path2D(path));
  }
@@ -356,7 +356,7 @@ async function card(){
  if(stems && stems.getAttribute('src'))assets.push(stems.decode());
  await Promise.all(assets);
  const el=document.createElement('canvas');el.width=1080;el.height=1440;
- const c=el.getContext('2d'), cocoa='#542f29', pink='#ff90a6', cream='#fff8e9', red='#d2435b';
+ const c=el.getContext('2d'), cocoa='#50291e', mocha='#784128', caramel='#ba7448', biscuit='#edb67e', cream='#fff7e7', blush='#f49a95';
  c.lineJoin='round';c.lineCap='round';c.textAlign='center';c.direction='rtl';
  function paint(fill,stroke='',weight=4){
   if(fill){c.fillStyle=fill;c.fill()}
@@ -386,7 +386,7 @@ async function card(){
    const a=Math.PI*j/5, rad=r*(j%2?.58:1);
    c[j?'lineTo':'moveTo'](Math.sin(a)*rad,-Math.cos(a)*rad);
   }
-  c.closePath();paint(chosen?pink:'#ffda72',cocoa,chosen?6:3.6);
+  c.closePath();paint(chosen?caramel:'#ffda82',cocoa,chosen?6:3.6);
   if(chosen){dot(-6,-7,4,'#fff');dot(1,-13,2.6,'#fff')}
   c.restore();
  }
@@ -395,24 +395,24 @@ async function card(){
   c.moveTo(-23,15);c.quadraticCurveTo(8,-7,11,-43);c.quadraticCurveTo(34,-17,27,15);
   paint('',cocoa,6);
   c.beginPath();c.moveTo(10,-39);c.quadraticCurveTo(-25,-53,-41,-27);c.quadraticCurveTo(-9,-16,10,-39);
-  paint('#aaca82',cocoa,5);
+  paint('#b5b775',cocoa,5);
   for(const [cx,cy] of [[-23,19],[26,23]]){
-   dot(cx,cy,24,'#ff6f81',cocoa,6);dot(cx-8,cy-9,5,'#fff5ea');
+   dot(cx,cy,24,blush,cocoa,6);dot(cx-8,cy-9,5,cream);
   }
   c.restore();
  }
- c.fillStyle='#ffe8e9';c.fillRect(0,0,1080,1440);
- c.fillStyle='rgba(255,114,145,.29)';
+ c.fillStyle=biscuit;c.fillRect(0,0,1080,1440);
+ c.fillStyle=mocha+'66';
  for(let j=0;j<1440;j+=60){c.fillRect(j,0,30,1440);c.fillRect(0,j,1080,30)}
- panel(57,65,966,1322,64,'#b85a6766');
+ panel(57,65,966,1322,64,cocoa+'66');
  panel(57,56,966,1322,64,cream,cocoa,6);
- c.setLineDash([10,16]);panel(80,79,920,1276,44,'','#ef9a9a',4);c.setLineDash([]);
- panel(337,114,406,68,34,'#ffdee1',cocoa,4);
+ c.setLineDash([10,16]);panel(80,79,920,1276,44,'',caramel,4);c.setLineDash([]);
+ panel(337,114,406,68,34,'#ffdda9',cocoa,4);
  label(stamp,540,148,33,355);
  cherries(220,240,-.26);cherries(860,240,.29);
- label(title,540,266,114,454,'#ee5d80',800,true);
+ label(title,540,266,114,454,mocha,800,true);
  label(greeting,540,375,49,796);
- // The selected point in the star wreath is pink.
+ // Caramel distinguishes the chosen star from the gold ones.
  for(let i=0;i<24;i++){
   const p=guidePath.getPointAtLength(length*i/24),a=i*Math.PI/12;
   const x=540-338*Math.sin(a)+(p.x-188)*.23;
@@ -437,10 +437,10 @@ async function card(){
  }
  const spacing=Math.min(71,216/lines.length);
  lines.forEach((line,i)=>label(line,540,1082+(i-(lines.length-1)/2)*spacing,size,798,cocoa,600));
- c.beginPath();c.moveTo(385,1242);c.lineTo(478,1242);c.moveTo(602,1242);c.lineTo(695,1242);paint('','#e89c9b',4);
+ c.beginPath();c.moveTo(385,1242);c.lineTo(478,1242);c.moveTo(602,1242);c.lineTo(695,1242);paint('',caramel,4);
  c.beginPath();c.moveTo(540,1261);c.bezierCurveTo(482,1226,526,1208,540,1230);
- c.bezierCurveTo(560,1206,597,1229,540,1261);paint(pink,cocoa,4);
- label(signature,540,1302,40,496,red);
+ c.bezierCurveTo(560,1206,597,1229,540,1261);paint(blush,cocoa,4);
+ label(signature,540,1302,40,496,mocha);
  return el.toDataURL('image/png');
 }
 
