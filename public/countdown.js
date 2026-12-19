@@ -5,7 +5,7 @@
   const fields = ['days', 'hours', 'minutes', 'seconds'].map(id => document.getElementById(id));
   const hint = gate.querySelector('.hint');
   const initialHint = hint.textContent;
-  const digits = new Intl.NumberFormat('ar-EG-u-nu-arab', { minimumIntegerDigits: 2, useGrouping: false });
+  const digits = new Intl.NumberFormat('en', { minimumIntegerDigits: 2, useGrouping: false });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const now = () => performance.now();
   let deadline = now() + (Number(gate.dataset.unlock) - Number(gate.dataset.now));
